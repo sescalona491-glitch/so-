@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sistema Comercial — Demo Completa</title>
+<style>
+:root { --bg:#0f172a; --muted:#94a3b8; --text:#e5e7eb; --accent:#22c55e; --accent2:#38bdf8; --danger:#ef4444 }
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial;background:#020617;color:var(--text)}
+.nav{position:sticky;top:0;background:rgba(2,6,23,.85);backdrop-filter:blur(6px);border-bottom:1px solid rgba(148,163,184,.15);z-index:10}
+.nav-inner{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:10px 20px}
+.menu{display:flex;gap:10px;flex-wrap:wrap}
+.pill{padding:8px 12px;border-radius:10px;background:#0b132a;border:1px solid rgba(148,163,184,.12);font-size:14px;text-decoration:none;color:var(--text)}
+.pill:hover{border-color:var(--accent2)}
+.container{max-width:1100px;margin:auto;padding:20px}
+.card{background:linear-gradient(180deg,#0b1224,#0a1020);border:1px solid rgba(148,163,184,.12);border-radius:14px;padding:16px;margin-bottom:20px}
+h2{margin-top:0} table{width:100%;border-collapse:collapse} th,td{padding:10px;border-bottom:1px solid rgba(148,163,184,.12);text-align:left;font-size:14px} th{color:var(--muted)}
+input,select,textarea{width:100%;padding:8px;border-radius:8px;border:1px solid rgba(148,163,184,.2);background:#0b132a;color:var(--text)}
+.btn{padding:8px 14px;border-radius:8px;border:1px solid rgba(148,163,184,.15);background:#0f1b37;color:var(--text);cursor:pointer}
+.badge{padding:4px 8px;border-radius:999px;font-size:12px;border:1px solid rgba(148,163,184,.25)}
+.ok{color:#86efac} .warn{color:#fde68a} .danger{color:#fecaca}
+.section-title{margin-bottom:8px;font-size:18px;font-weight:700}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand">Sistema Comercial</div>
+    <div class="menu">
+      <a class="pill" href="#inicio">Inicio</a>
+      <a class="pill" href="#clientes">Clientes</a>
+      <a class="pill" href="#cotizaciones">Cotizaciones</a>
+      <a class="pill" href="#notas">Notas</a>
+      <a class="pill" href="#pagos">Pagos</a>
+      <a class="pill" href="#nomina">Nómina</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+
+<!-- INICIO -->
+<section id="inicio" class="card">
+  <h2>📊 Inicio</h2>
+  <table>
+    <thead><tr><th>Módulo</th><th>Resumen</th></tr></thead>
+    <tbody>
+      <tr><td>Cotizado este mes</td><td>$ 4,830.00</td></tr>
+      <tr><td>Notas emitidas</td><td>27</td></tr>
+      <tr><td>Pagos pendientes</td><td>$ 1,245.00</td></tr>
+      <tr><td>Nómina del período</td><td>$ 1,120.00</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- CLIENTES -->
+<section id="clientes" class="card">
+  <h2>👥 Clientes</h2>
+  <div style="margin-bottom:10px">
+    <label>Agregar nuevo cliente</label>
+    <input placeholder="Nombre o Razón Social">
+  </div>
+  <table>
+    <thead><tr><th>Nombre</th><th>RIF</th><th>Correo</th><th>Teléfono</th></tr></thead>
+    <tbody>
+      <tr><td>Inversiones Caribe</td><td>J-12345678-9</td><td>contacto@caribe.com</td><td>0412-1234567</td></tr>
+      <tr><td>Ferretería Los Andes</td><td>J-87654321-0</td><td>ventas@andes.com</td><td>0414-7654321</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- COTIZACIONES -->
+<section id="cotizaciones" class="card">
+  <h2>💼 Cotizaciones</h2>
+  <table>
+    <thead><tr><th>#</th><th>Cliente</th><th>Fecha</th><th>Monto</th><th>Estado</th></tr></thead>
+    <tbody>
+      <tr><td>COT-1023</td><td>Inversiones Caribe</td><td>22/08/2025</td><td>$ 320.00</td><td><span class="badge ok">Enviada</span></td></tr>
+      <tr><td>COT-1022</td><td>Ferretería Los Andes</td><td>21/08/2025</td><td>$ 980.00</td><td><span class="badge warn">Pendiente</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- NOTAS -->
+<section id="notas" class="card">
+  <h2>📦 Notas de Entrega</h2>
+  <table>
+    <thead><tr><th>#</th><th>Cliente</th><th>Fecha</th><th>Total</th><th>Firma</th></tr></thead>
+    <tbody>
+      <tr><td>NE-2087</td><td>Inversiones Caribe</td><td>22/08/2025</td><td>$ 320.00</td><td class="ok">OK</td></tr>
+      <tr><td>NE-2086</td><td>La Casa del Mar</td><td>20/08/2025</td><td>$ 450.00</td><td class="ok">OK</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- PAGOS -->
+<section id="pagos" class="card">
+  <h2>💰 Pagos por Hacer</h2>
+  <p>Tasa BCV del día: <strong>—</strong> Bs/USD</p>
+  <table>
+    <thead><tr><th>Referencia</th><th>Cliente</th><th>Vence</th><th>Monto USD</th><th>Monto Bs</th><th>Estado</th></tr></thead>
+    <tbody>
+      <tr><td>COT-1022</td><td>Ferretería Los Andes</td><td>25/08/2025</td><td>$ 980.00</td><td>—</td><td><span class="badge warn">Pendiente</span></td></tr>
+      <tr><td>NE-2085</td><td>Panadería Miramar</td><td>18/08/2025</td><td>$ 115.00</td><td>—</td><td><span class="badge danger">Vencido</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- NOMINA -->
+<section id="nomina" class="card">
+  <h2>👷‍♂️ Nómina</h2>
+  <table>
+    <thead><tr><th>Trabajador</th><th>Cargo</th><th>Salario Base</th><th>Bonos</th><th>Deducciones</th><th>Total</th></tr></thead>
+    <tbody>
+      <tr><td>María Pérez</td><td>Administración</td><td>$ 300.00</td><td>$ 50
+<!-- ... todo el código anterior igual ... -->
+
+<!-- NOMINA -->
+<section id="nomina" class="card">
+  <h2>👷‍♂️ Nómina</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Trabajador</th>
+        <th>Cargo</th>
+        <th>Salario Base</th>
+        <th>Bonos</th>
+        <th>Deducciones</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>María Pérez</td>
+        <td>Administración</td>
+        <td>$ 300.00</td>
+        <td>$ 50.00</td>
+        <td>$ 20.00</td>
+        <td>$ 330.00</td>
+      </tr>
+      <tr>
+        <td>José Díaz</td>
+        <td>Ventas</td>
+        <td>$ 280.00</td>
+        <td>$ 70.00</td>
+        <td>$ 10.00</td>
+        <td>$ 340.00</td>
+      </tr>
+      <tr>
+        <td>Laura Rivas</td>
+        <td>Operaciones</td>
+        <td>$ 260.00</td>
+        <td>$ 40.00</td>
+        <td>$ 10.00</td>
+        <td>$ 290.00</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div style="margin-top:12px; display:flex; gap:10px; justify-content:flex-end">
+    <strong>Total Nómina: $ 960.00</strong>
+    <button class="btn">Registrar Pago</button>
+    <button class="btn">Exportar PDF</button>
+  </div>
+
+  <h3 style="margin-top:20px">Historial de pagos</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Período</th>
+        <th>Fecha de Pago</th>
+        <th>Total</th>
+        <th>Detalle</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Quincena 1 — Ago 2025</td>
+        <td>15/08/2025</td>
+        <td>$ 910.00</td>
+        <td><button class="btn">Ver</button></td>
+      </tr>
+      <tr>
+        <td>Mensual — Jul 2025</td>
+        <td>31/07/2025</td>
+        <td>$ 1,820.00</td>
+        <td><button class="btn">Ver</button></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+</div> <!-- cierre container -->
+</body>
+</html>
