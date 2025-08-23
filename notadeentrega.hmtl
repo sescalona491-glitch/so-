@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nota de Entrega</title>
+<style>
+body{margin:0;font-family:sans-serif;background:#fff;color:#111}
+.container{max-width:800px;margin:auto;padding:20px;border:2px solid #f97316;border-radius:8px}
+.header{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #f97316;padding-bottom:10px;margin-bottom:20px}
+h1{color:#f97316;margin:0}
+label{font-weight:bold;margin-top:8px;display:block}
+input,select,textarea{width:100%;padding:8px;margin-top:4px;margin-bottom:10px;border:1px solid #ccc;border-radius:4px}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{border:1px solid #ccc;padding:8px;text-align:left}
+th{background:#f97316;color:#fff}
+.btn{padding:10px 15px;background:#f97316;color:#fff;border:none;border-radius:4px;cursor:pointer;margin-right:8px}
+.code{font-weight:bold;color:#f97316}
+</style>
+</head>
+<body>
+<div class="container" id="docNota">
+<div class="header">
+  <h1>NOTA DE ENTREGA</h1>
+  <div>Código: <span class="code" id="codigoNota"></span></div>
+</div>
+
+<form id="formNota">
+  <label>Cliente</label>
+  <input id="notaCliente" required>
+  <label>Fecha</label>
+  <input id="notaFecha" type="date" required>
+  <label>Total USD</label>
+  <input id="notaTotal" type="number" step="0.01" required>
+  <label>Firma</label>
+  <select id="notaFirma">
+    <option value="OK">OK</option>
+    <option value="Falta">Falta</option>
+  </select>
+  <label>Nota importante (opcional)</label>
+  <textarea id="notaImportante"></textarea>
+  <div>
+    <button class="btn" type="submit">Guardar</button>
+    <button class="btn" type="button" id="btnPdfNota">Descargar PDF</button>
+  </div>
+</form>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+let contadorNota = 1;
+const API_URL = "https://script.google.com/macros/s/AKfycbzebn7X_gA3bGeMXKQvgFLwXWygqmglFk3X-o-8pSBnGIyiVhii1Eizl4pCfgBSbmXQnw/exec";
+
+function generarCodigo(tipo, contador) {
+  const hoy = new Date();
+  const dd = String(hoy.getDate()).padStart(2, '0');
+  const mm = String(hoy.getMonth() + 1).padStart(2, '0');
+  const aa = String(hoy.getFullYear()).slice(2);
+  return `${tipo}-${String(contador).padStart(2,'0')}-${dd}${mm}${aa}`;
+}
+
+document.getElementById('codigoNota').textContent = generarCodigo('NE', contadorNota);
+
+formNota.addEventListener('submit', e=>{
+  e.preventDefault();
+  const cliente = notaCliente.value.trim();
+  const fecha = notaFecha.value;
+  const total = parseFloat(notaTotal.value).toFixed(2);
+  const firma = notaFirma.value;
+  const notaImp = notaImportante.value.trim();
+  const codigo = generarCodigo('NE', contadorNota++);
+
+  fetch(API_URL, {
+    method: "POST",
+    body: JSON.stringify({
+      tipo: "NotasEntrega",
+      id: codigo,
+      cliente, fecha, monto: total, estado: firma, nota: notaImp
+    })
+  });
+
+  alert("Nota de entrega guardada con código " + codigo);
+  document.getElementById('codigoNota').textContent = generarCodigo('NE', contadorNota);
+  e.target.reset();
+});
+
+btnPdfNota.addEvent
